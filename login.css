@@ -1,0 +1,211 @@
+
+/* GENERAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f5f0;
+    color: #333333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+header {
+    background-color: #ffffff;
+    padding: 22px 8%;
+    border-bottom: 1px solid #e5e5df;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #354b40;
+    letter-spacing: 0.5px;
+}
+
+/* MAIN LOGIN SECTION */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* LOGIN FORM */
+.loginForm {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 35px;
+    border-radius: 12px;
+    border: 1px solid #e8e8e2;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+}
+
+.loginForm::before {
+    content: "WELCOME BACK";
+    display: block;
+    text-align: center;
+    color: #758679;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.loginForm::after {
+    display: block;
+    text-align: center;
+    color: #999999;
+    font-size: 13px;
+    margin-top: -18px;
+    margin-bottom: 30px;
+}
+
+/* INPUT BOX */
+.inputBox {
+    margin-bottom: 20px;
+}
+
+.inputBox input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #ddddda;
+    border-radius: 7px;
+    outline: none;
+    background-color: #fafaf8;
+    color: #333333;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.inputBox input::placeholder {
+    color: #aaaaaa;
+}
+
+.inputBox input:focus {
+    border-color: #708b78;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(112, 139, 120, 0.10);
+}
+
+/* LOGIN BUTTON */
+.loginBtn button {
+    width: 100%;
+    padding: 14px;
+    background-color: #526b5b;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.loginBtn button:hover {
+    background-color: #3d5446;
+    transform: translateY(-2px);
+}
+
+.loginBtn button:active {
+    transform: translateY(0);
+}
+
+/* FOOTER */
+footer {
+    background-color: #ffffff;
+    padding: 40px 8% 15px;
+    border-top: 1px solid #e5e5df;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-section h3 {
+    color: #354b40;
+    font-size: 16px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.footer-section p {
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #777777;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: #526b5b;
+    padding-left: 4px;
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom {
+    border-top: 1px solid #e8e8e2;
+    margin-top: 30px;
+    padding-top: 18px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #999999;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .loginForm {
+        padding: 30px 25px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    footer {
+        padding: 30px 25px 15px;
+    }
+}
