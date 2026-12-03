@@ -1,6 +1,8 @@
 
 const loginBtn = document.getElementById('loginButton');
 
+//see password feature
+
 loginBtn.addEventListener('click', function() {
 
     const username = document.getElementById('username').value.trim();
