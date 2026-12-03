@@ -1,10 +1,16 @@
-const username = document.getElementById('username').value;
-const password = document.getElementById('password').value;
-const loginBtn = document.getElementById('loginButton')
+
+const loginBtn = document.getElementById('loginButton');
 
 loginBtn.addEventListener('click', function() {
-    alert('this is working')
-    if(username === '' || password === '') {
-        alert('the js is working');
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (username === '' || password === '') {
+        alert('Please enter your username and password!');
+    } else {
+        alert('Username: ' + username);
+        alert('Password entered successfully!');
     }
+
 });
