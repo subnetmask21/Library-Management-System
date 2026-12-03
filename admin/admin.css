@@ -1,0 +1,305 @@
+
+/* ==============================
+   GENERAL STYLING
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f5f0;
+    color: #344d41;
+    line-height: 1.6;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+header {
+    position: relative;
+    background-color: #ffffff;
+    padding: 18px 7.5%;
+    border-bottom: 1px solid #deded8;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.headerContents {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 140px;
+}
+
+.titleCard h1 {
+    font-size: 23px;
+    color: #344d41;
+    font-weight: 700;
+}
+
+.adminCard h3 {
+    background-color: #536d5f;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* ==============================
+   SIGN OUT BUTTON
+============================== */
+
+.signOutBtn {
+    position: absolute;
+    right: 7.5%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.signOutBtn button {
+    background-color: #536d5f;
+    color: #ffffff;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.signOutBtn button:hover {
+    background-color: darkred;
+    transform: translateY(-2px);
+}
+
+.signOutBtn button:active {
+    transform: translateY(0);
+}
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+main {
+    width: 85%;
+    max-width: 1200px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* ==============================
+   SECTION CARDS
+============================== */
+
+main section {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e2e4de;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+main section h2 {
+    color: #344d41;
+    font-size: 21px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e8ece6;
+}
+
+/* ==============================
+   FORMS
+============================== */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #344d41;
+    margin-top: 5px;
+}
+
+form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8ddd7;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background-color: #fafbf9;
+    color: #344d41;
+    transition: 0.3s;
+}
+
+form input:focus {
+    border-color: #536d5f;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(83, 109, 95, 0.12);
+}
+
+/* ==============================
+   FORM BUTTONS
+============================== */
+
+form button {
+    background-color: #536d5f;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background-color: #344d41;
+    transform: translateY(-2px);
+}
+
+form button:active {
+    transform: translateY(0);
+}
+
+/* ==============================
+   TABLE CONTAINERS
+============================== */
+
+.bookList,
+.borrowedBookList,
+.memberList,
+.classificationList {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* ==============================
+   TABLES
+============================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 350px;
+    font-size: 14px;
+}
+
+thead {
+    background-color: #344d41;
+    color: #ffffff;
+}
+
+th {
+    padding: 13px 12px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #e5e8e2;
+    color: #4b5d51;
+}
+
+tbody tr {
+    background-color: #ffffff;
+    transition: 0.2s;
+}
+
+tbody tr:hover {
+    background-color: #f1f5f0;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==============================
+   SECTION ACCENTS
+============================== */
+
+.addBooks,
+.availableBooks,
+.approveBooks,
+.allMembers,
+.addMember,
+.memberClassification,
+.deactivateMember {
+    border-top: 4px solid #536d5f;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media screen and (max-width: 900px) {
+
+    main {
+        width: 90%;
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .headerContents {
+        padding-right: 120px;
+    }
+
+    .signOutBtn {
+        right: 5%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .headerContents {
+        flex-direction: column;
+        gap: 15px;
+        padding-right: 0;
+        text-align: center;
+    }
+
+    .titleCard h1 {
+        font-size: 20px;
+    }
+
+    .signOutBtn {
+        position: static;
+        transform: none;
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    main {
+        width: 92%;
+        margin: 25px auto;
+        gap: 18px;
+    }
+
+    main section {
+        padding: 18px;
+    }
+
+    main section h2 {
+        font-size: 19px;
+    }
+}

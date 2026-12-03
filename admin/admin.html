@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="admin.css">
+    <title>Admin</title>
+</head>
+<body>
+
+    <header>
+        <div class="headerContents">
+            <div class="titleCard">
+                <h1>Library Management System</h1>
+            </div>
+
+            <div class="adminCard">
+                <h3>Admin Dashboard</h3>
+            </div>
+        </div>
+
+        <div class="signOutBtn">
+            <button id="signOutBtn">Sign Out</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Add Books -->
+        <section class="addBooks">
+            <h2>Add Books</h2>
+
+            <form id="addBookForm">
+                <label for="bookTitle">Book Title:</label>
+                <input type="text" id="bookTitle" name="bookTitle" required>
+
+                <label for="bookAuthor">Author:</label>
+                <input type="text" id="bookAuthor" name="bookAuthor" required>
+
+                <label for="bookQuantity">Quantity:</label>
+                <input type="number" id="bookQuantity" name="bookQuantity" min="1" required>
+
+                <button type="submit">Add Book</button>
+            </form>
+        </section>
+
+
+        <!-- See All Books Available (by number and title) -->
+        <section class="availableBooks">
+            <h2>Available Books</h2>
+
+            <div class="bookList">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Number</th>
+                            <th>Book Title</th>
+                            <th>Available Copies</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookTableBody">
+                        <!-- Book records will be displayed here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- Approve Borrowed Books -->
+        <section class="approveBooks">
+            <h2>Approve Borrowed Books</h2>
+
+            <div class="borrowedBookList">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member Name</th>
+                            <th>Book Title</th>
+                            <th>Borrow Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="borrowedBookTableBody">
+                        <!-- Borrow requests will be displayed here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- See All Members -->
+        <section class="allMembers">
+            <h2>All Members</h2>
+
+            <div class="memberList">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Member Name</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="memberTableBody">
+                        <!-- Member records will be displayed here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- Add Member -->
+        <section class="addMember">
+            <h2>Add Member</h2>
+
+            <form id="addMemberForm">
+                <label for="memberName">Full Name:</label>
+                <input type="text" id="memberName" name="memberName" required>
+
+                <label for="memberEmail">Email:</label>
+                <input type="email" id="memberEmail" name="memberEmail" required>
+
+                <button type="submit">Add Member</button>
+            </form>
+        </section>
+
+
+        <!-- Member Classification (if active) -->
+        <section class="memberClassification">
+            <h2>Member Classification</h2>
+
+            <div class="classificationList">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Member Name</th>
+                            <th>Classification</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="classificationTableBody">
+                        <!-- Active member classifications will be displayed here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- Deactivate Member -->
+        <section class="deactivateMember">
+            <h2>Deactivate Member</h2>
+
+            <form id="deactivateMemberForm">
+                <label for="deactivateMemberID">Member ID:</label>
+                <input type="text" id="deactivateMemberID" name="memberID" required>
+
+                <button type="submit">Deactivate Member</button>
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>
