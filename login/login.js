@@ -8,9 +8,21 @@ loginBtn.addEventListener('click', function() {
 
     if (username === '' || password === '') {
         alert('Please enter your username and password!');
-    } else {
-        alert('Username: ' + username);
-        alert('Password entered successfully!');
+        return;
+    } 
+
+    if (username.lenght = 50) {
+        alert("Error please try again")
+        return;
     }
+
+    if (password.lenght = 30) {
+        alert("Error please try again")
+        return;
+    }
+
+    //send the data in the backend for authentication and authorization 
+
+    
 
 });
