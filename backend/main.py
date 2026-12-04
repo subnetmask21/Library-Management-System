@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel #for data validation and data parsing
 from pathlib import Path
 
 app = FastAPI()
@@ -18,4 +19,11 @@ app.mount(
 @app.get("/")
 async def login():
     return FileResponse(LogInDir/ "index.html")
+
+
+class userLog(BaseModel):
+    username: str
+    password: str
+
+    
 
