@@ -25,12 +25,33 @@ loginBtn.addEventListener('click', function() {
         return;
     }
 
-    //send the data in the backend for authentication and authorization 
+    try{
+        const response = await fetch('api/login/',{
+            method: POST,
+            headers: {'Content-Type': "Application"},
+            body: JSON.stringify({username, password})
+        });
+        //waiting to the response of the backend (DATA RESPONSE)
+        const data = await response.Json();
 
+        if(!response.ok){
+            console.log(data.detail)
+            alert("Error Please Try Again") //invalid username and password
+            return;
+        }
 
-    //data response
-    
+        localStorage.setItem('token', data.access_token) // saving to the browser your access token 
 
-    
+        if(data.role === 'admin'){
+            window.location.href = '/admin/';
+        }
+        else{
+            window.location.href = 'mainpage';
+        }
+    }
 
+    catch (err){
+        console.log(err)
+        alert("Error! please contact your Admin")
+    };
 });
