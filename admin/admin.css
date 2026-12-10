@@ -1,0 +1,482 @@
+
+/* =========================
+   GENERAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: #f4f6fa;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background-color: #172b4d;
+    color: white;
+    padding: 22px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.headerText h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================
+   LOGOUT BUTTON
+========================= */
+
+.logOutBtn button {
+    padding: 11px 22px;
+
+    background-color: #ffffff;
+    color: #172b4d;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.logOutBtn button:hover {
+    background-color: #dc2626;
+    color: white;
+    border-color: #dc2626;
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   MAIN DASHBOARD
+========================= */
+
+main {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 35px 5%;
+
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 25px;
+
+    align-items: start;
+}
+
+
+/* =========================
+   LEFT SIDE: BOOK MANAGEMENT
+========================= */
+
+.seeAllBooks {
+    width: 100%;
+    min-width: 0;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    padding: 22px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+/* BOOK CONTROLS */
+
+.bookControls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+
+/* ADD BOOKS BUTTON */
+
+.addBooksBtn button {
+    padding: 12px 20px;
+
+    background-color: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.addBooksBtn button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+
+/* SEARCH BAR */
+
+.searchBar {
+    width: 100%;
+    max-width: 350px;
+}
+
+.searchBox {
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    padding: 5px;
+    transition: 0.2s ease;
+}
+
+.searchBox:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.searchBox input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 10px 12px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.searchBox input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* SEARCH BUTTON */
+
+.searchBox button {
+    width: 40px;
+    height: 38px;
+
+    background-color: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.searchBox button::before {
+    content: "🔍";
+}
+
+.searchBox button:hover {
+    background-color: #1d4ed8;
+}
+
+.searchBox button:active {
+    transform: scale(0.96);
+}
+
+
+/* BOOK INVENTORY */
+
+.seeAllBooksContainer {
+    width: 100%;
+    max-height: 700px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(150px, 1fr)
+    );
+
+    gap: 18px;
+    align-items: start;
+    padding: 5px;
+}
+
+
+/* INDIVIDUAL BOOK CARD */
+
+.bookContainer {
+    width: 100%;
+    min-height: 220px;
+
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+
+    padding: 15px;
+
+    transition: 0.2s ease;
+}
+
+.bookContainer:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+
+    border-color: #cbd5e1;
+}
+
+
+/* =========================
+   RIGHT SIDE: MEMBER MANAGEMENT
+========================= */
+
+.memberManagement {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* ADD MEMBER BUTTON */
+
+.addMember button {
+    width: 100%;
+    padding: 14px;
+
+    background-color: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.addMember button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+
+/* MEMBERS SECTION */
+
+.seeAllMembers {
+    width: 100%;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 20px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+/* MEMBERS LIST */
+
+.membersContainer {
+    width: 100%;
+    max-height: 600px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+
+/* INDIVIDUAL MEMBER CARD */
+
+.memContainer {
+    width: 100%;
+    min-height: 80px;
+
+    padding: 15px;
+    margin-bottom: 12px;
+
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+
+    transition: 0.2s ease;
+}
+
+.memContainer:hover {
+    border-color: #2563eb;
+    background-color: #f1f5f9;
+}
+
+
+/* DEACTIVATE MEMBER BUTTON */
+
+.deactivateMember button {
+    width: 100%;
+    padding: 14px;
+
+    background-color: #ffffff;
+    color: #dc2626;
+
+    border: 1px solid #dc2626;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.deactivateMember button:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   CUSTOM SCROLLBAR
+========================= */
+
+.seeAllBooksContainer::-webkit-scrollbar,
+.membersContainer::-webkit-scrollbar {
+    width: 6px;
+}
+
+.seeAllBooksContainer::-webkit-scrollbar-thumb,
+.membersContainer::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+}
+
+.seeAllBooksContainer::-webkit-scrollbar-track,
+.membersContainer::-webkit-scrollbar-track {
+    background-color: #f1f5f9;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    main {
+        grid-template-columns: 1fr;
+        padding: 25px 4%;
+    }
+
+    .seeAllBooksContainer {
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(140px, 1fr)
+        );
+    }
+
+    .memberManagement {
+        gap: 15px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 5%;
+        gap: 18px;
+    }
+
+    .headerText h1 {
+        font-size: 18px;
+    }
+
+    .logOutBtn {
+        width: 100%;
+    }
+
+    .logOutBtn button {
+        width: 100%;
+    }
+
+    main {
+        padding: 20px 4%;
+        gap: 20px;
+    }
+
+    .seeAllBooks {
+        padding: 15px;
+    }
+
+    .bookControls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .addBooksBtn button {
+        width: 100%;
+    }
+
+    .searchBar {
+        max-width: 100%;
+    }
+
+    .seeAllBooksContainer {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .seeAllMembers {
+        padding: 15px;
+    }
+
+}

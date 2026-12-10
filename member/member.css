@@ -1,0 +1,311 @@
+
+/* =========================
+   GENERAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: #f4f6fa;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background-color: #172b4d;
+    color: white;
+    padding: 22px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.headerText h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   SEARCH BAR
+========================= */
+
+.searchBar {
+    flex: 1;
+    max-width: 400px;
+}
+
+.searchBox {
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 5px;
+
+    transition: 0.2s ease;
+}
+
+.searchBox:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.searchBox input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.searchBox input::placeholder {
+    color: #94a3b8;
+}
+
+/* SEARCH BUTTON */
+
+.searchBox button {
+    width: 40px;
+    height: 38px;
+
+    background-color: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.searchBox button::before {
+    content: "🔍";
+}
+
+.searchBox button:hover {
+    background-color: #1d4ed8;
+    transform: scale(1.04);
+}
+
+.searchBox button:active {
+    transform: scale(0.96);
+}
+
+
+/* =========================
+   LOGOUT BUTTON
+========================= */
+
+.logOutBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logOutBtn button {
+    padding: 11px 22px;
+
+    background-color: #ffffff;
+    color: #172b4d;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.logOutBtn button:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+    transform: translateY(-1px);
+}
+
+.logOutBtn button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 5%;
+
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(200px, 1fr)
+    );
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* =========================
+   BOOK CONTAINER
+========================= */
+
+.bookContainer {
+    background-color: #ffffff;
+
+    width: 100%;
+    min-height: 350px;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+    transition: 0.2s ease;
+}
+
+.bookContainer:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+}
+
+
+/* =========================
+   BOOK IMAGE
+========================= */
+
+.bookImageHolder {
+    width: 100%;
+    height: 220px;
+
+    background-color: #e9eef5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.bookImageHolder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* =========================
+   BOOK DETAILS
+========================= */
+
+.bookDetailsHolder {
+    padding: 18px;
+}
+
+.bookDetailsHolder h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #172b4d;
+    margin-bottom: 8px;
+}
+
+.bookDetailsHolder p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    .headerText {
+        flex: 1;
+    }
+
+    .searchBar {
+        order: 3;
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 22px 5%;
+        gap: 18px;
+    }
+
+    .headerText h1 {
+        font-size: 18px;
+        white-space: normal;
+    }
+
+    .searchBar {
+        width: 100%;
+    }
+
+    .logOutBtn {
+        width: 100%;
+    }
+
+    .logOutBtn button {
+        width: 100%;
+    }
+
+    main {
+        padding: 25px 5%;
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(150px, 1fr)
+        );
+        gap: 15px;
+    }
+
+    .bookImageHolder {
+        height: 180px;
+    }
+
+}

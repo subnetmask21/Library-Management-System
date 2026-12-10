@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="admin.css">
+    <title>LIBRARY MANAGEMENT SYSTEM - ADMIN</title>
+</head>
+<body>
+
+    <header>
+        <div class="headerText">
+            <h1>LIBRARY MANAGEMENT SYSTEM</h1>
+        </div>
+
+        <div class="logOutBtn">
+            <button id="logOutBtn">LOGOUT</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- LEFT SIDE: BOOK MANAGEMENT -->
+        <div class="seeAllBooks">
+
+            <div class="bookControls">
+
+                <div class="addBooksBtn">
+                    <button id="addBooks">ADD BOOKS</button>
+                </div>
+
+                <div class="searchBar">
+                    <div class="searchBox">
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search books..."
+                        >
+
+                        <button type="button" id="searchBtn"></button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="seeAllBooksContainer">
+
+                <div class="bookContainer">
+                    <!-- All books will be placed here -->
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE: MEMBER MANAGEMENT -->
+
+        <div class="memberManagement">
+
+            <div class="addMember">
+                <button id="addMemberBtn">ADD MEMBER</button>
+            </div>
+
+            <div class="seeAllMembers">
+
+                <div class="membersContainer">
+
+                    <div class="memContainer">
+                        <!-- All members will be placed here -->
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="deactivateMember">
+                <button id="deactivateMemBtn">
+                    DEACTIVATE MEMBER
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
