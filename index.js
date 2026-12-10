@@ -29,8 +29,15 @@ loginBtn.addEventListener('click', () => {
         alert('Error Please Try Again');
     };
     //regex rules username
-    
+    if (username === usernameRegex){
+        console.log('username regex violated');
+        alert('Error Please Try Again');
+    }
     //regex rules password
+    if (password === passwordRegex){
+        console.log('password regex violated');
+        alert('Error Please Try Again.')
+    }
     
 
 });
