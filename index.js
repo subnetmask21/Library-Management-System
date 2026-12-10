@@ -15,29 +15,35 @@ loginBtn.addEventListener('click', () => {
     const username = document.getElementById('username').value
     const password = document.getElementById('password').value
     //for debugging
-    console.log('username');
-    console.log('password');
+    console.log(username);
+    console.log(password);
 
     //if username is longer than 15characters
-    if (username > '15'){
+    if (username > 50){
         console.log('username is too long');
         alert('Error Please Try Again');
     };
     //if password is longer thatn 15characters
-    if (password > '15'){
+    if (password > 50){
         console.log('password is too long');
         alert('Error Please Try Again');
     };
     //regex rules username
-    if (username === usernameRegex){
+    if (!usernameRegex.test(username)){ //checking if the regex match the string
         console.log('username regex violated');
-        alert('Error Please Try Again');
+        alert('Invalid Username Format');
+        return false;
     }
     //regex rules password
-    if (password === passwordRegex){
+    if (!passwordRegex.test(password)){
         console.log('password regex violated');
-        alert('Error Please Try Again.')
+        alert('Password must contain uppercase, lowercase, number, and special character.')
+        return false;
     }
+
+    return true;
+
+    //send the data to the backend 
     
 
 });
