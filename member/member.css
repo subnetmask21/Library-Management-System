@@ -1,7 +1,7 @@
 
-/* =========================
-   GENERAL RESET
-========================= */
+/* ==============================
+   GENERAL STYLES
+============================== */
 
 * {
     margin: 0;
@@ -10,72 +10,62 @@
 }
 
 body {
-    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     background-color: #f4f6fa;
     color: #1e293b;
     min-height: 100vh;
 }
 
-
-/* =========================
+/* ==============================
    HEADER
-========================= */
+============================== */
 
 header {
+    width: 100%;
+    min-height: 85px;
     background-color: #172b4d;
-    color: white;
-    padding: 22px 5%;
-
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 25px;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 35px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
 }
 
 .headerText h1 {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: bold;
     white-space: nowrap;
 }
 
-
-/* =========================
+/* ==============================
    SEARCH BAR
-========================= */
+============================== */
 
 .searchBar {
     flex: 1;
-    max-width: 400px;
+    max-width: 450px;
 }
 
 .searchBox {
+    width: 100%;
+    height: 42px;
     display: flex;
     align-items: center;
-    width: 100%;
-
     background-color: #ffffff;
     border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    padding: 5px;
-
-    transition: 0.2s ease;
-}
-
-.searchBox:focus-within {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    border-radius: 8px;
+    overflow: hidden;
 }
 
 .searchBox input {
     flex: 1;
-    min-width: 0;
-    padding: 10px 12px;
-
+    width: 100%;
+    height: 100%;
+    padding: 0 15px;
     border: none;
     outline: none;
-    background: transparent;
-
     font-size: 14px;
     color: #1e293b;
 }
@@ -84,175 +74,188 @@ header {
     color: #94a3b8;
 }
 
-/* SEARCH BUTTON */
-
 .searchBox button {
-    width: 40px;
-    height: 38px;
-
-    background-color: #2563eb;
-    color: white;
-
+    width: 48px;
+    height: 100%;
     border: none;
-    border-radius: 5px;
-
-    font-size: 17px;
+    background-color: #2563eb;
+    color: #ffffff;
     cursor: pointer;
-
-    transition: 0.2s ease;
+    transition: background-color 0.2s ease;
 }
 
 .searchBox button::before {
     content: "🔍";
+    font-size: 17px;
 }
 
 .searchBox button:hover {
     background-color: #1d4ed8;
-    transform: scale(1.04);
 }
 
-.searchBox button:active {
-    transform: scale(0.96);
-}
+/* ==============================
+   BORROWED BOOKS BUTTON
+============================== */
 
-
-/* =========================
-   LOGOUT BUTTON
-========================= */
-
-.logOutBtn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.logOutBtn button {
-    padding: 11px 22px;
-
+.seeAllBooksBorrowed button {
+    padding: 12px 18px;
     background-color: #ffffff;
     color: #172b4d;
-
-    border: 1px solid #cbd5e1;
+    border: 1px solid #ffffff;
     border-radius: 7px;
-
     font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
 
+.seeAllBooksBorrowed button:hover {
+    background-color: #e2e8f0;
+}
+
+/* ==============================
+   LOGOUT BUTTON
+============================== */
+
+.logOutBtn button {
+    padding: 11px 20px;
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
     cursor: pointer;
     transition: 0.2s ease;
 }
 
 .logOutBtn button:hover {
     background-color: #dc2626;
-    color: #ffffff;
     border-color: #dc2626;
-    transform: translateY(-1px);
 }
 
-.logOutBtn button:active {
-    transform: translateY(0);
+/* ==============================
+   USER PROFILE BUTTON
+============================== */
+
+.userProfile {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px 40px 0;
 }
 
+.userProfile button {
+    width: 45px;
+    height: 45px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    transition: 0.2s ease;
+}
 
-/* =========================
+/* Temporary profile icon */
+.userProfile button::before {
+    content: "👤";
+    font-size: 22px;
+}
+
+.userProfile button:hover {
+    background-color: #e2e8f0;
+    border-color: #2563eb;
+}
+
+/* ==============================
    MAIN CONTENT
-========================= */
+============================== */
 
 main {
     width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 40px 5%;
-
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(200px, 1fr)
-    );
-    gap: 25px;
-    align-items: start;
+    padding: 25px 40px 40px;
 }
 
-
-/* =========================
-   BOOK CONTAINER
-========================= */
+/* ==============================
+   BOOK CARD
+============================== */
 
 .bookContainer {
-    background-color: #ffffff;
-
     width: 100%;
-    min-height: 350px;
-
-    border-radius: 12px;
-    overflow: hidden;
-
+    max-width: 1100px;
+    min-height: 250px;
+    margin: 0 auto;
+    padding: 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    background-color: #ffffff;
     border: 1px solid #e2e8f0;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
     transition: 0.2s ease;
 }
 
 .bookContainer:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.09);
 }
 
-
-/* =========================
+/* ==============================
    BOOK IMAGE
-========================= */
+============================== */
 
 .bookImageHolder {
-    width: 100%;
+    width: 170px;
+    min-width: 170px;
     height: 220px;
-
-    background-color: #e9eef5;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
+    background-color: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
+/* For book cover images added later */
 .bookImageHolder img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
 }
 
-
-/* =========================
+/* ==============================
    BOOK DETAILS
-========================= */
+============================== */
 
 .bookDetailsHolder {
-    padding: 18px;
+    flex: 1;
+    min-width: 0;
+    min-height: 220px;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
+/* General text inside book details */
 .bookDetailsHolder h2 {
-    font-size: 16px;
-    font-weight: 700;
     color: #172b4d;
-    margin-bottom: 8px;
+    font-size: 22px;
+    margin-bottom: 5px;
 }
 
 .bookDetailsHolder p {
-    font-size: 13px;
-    color: #64748b;
-    margin-bottom: 6px;
-    line-height: 1.5;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
-
-/* =========================
+/* ==============================
    RESPONSIVE DESIGN
-========================= */
+============================== */
 
-@media (max-width: 900px) {
-
+@media (max-width: 1000px) {
     header {
         flex-wrap: wrap;
     }
@@ -263,49 +266,49 @@ main {
 
     .searchBar {
         order: 3;
+        max-width: none;
         flex-basis: 100%;
-        max-width: 100%;
     }
-
 }
 
 @media (max-width: 600px) {
-
     header {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 22px 5%;
-        gap: 18px;
+        padding: 15px 18px;
+        gap: 12px;
     }
 
     .headerText h1 {
-        font-size: 18px;
+        font-size: 17px;
         white-space: normal;
     }
 
-    .searchBar {
-        width: 100%;
-    }
-
-    .logOutBtn {
-        width: 100%;
-    }
-
+    .seeAllBooksBorrowed button,
     .logOutBtn button {
-        width: 100%;
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .userProfile {
+        padding: 18px 20px 0;
     }
 
     main {
-        padding: 25px 5%;
-        grid-template-columns: repeat(
-            auto-fill,
-            minmax(150px, 1fr)
-        );
-        gap: 15px;
+        padding: 20px;
+    }
+
+    .bookContainer {
+        flex-direction: column;
+        align-items: center;
+        padding: 18px;
     }
 
     .bookImageHolder {
-        height: 180px;
+        width: 150px;
+        min-width: 150px;
+        height: 200px;
     }
 
+    .bookDetailsHolder {
+        width: 100%;
+    }
 }
