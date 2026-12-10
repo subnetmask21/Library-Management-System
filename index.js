@@ -19,11 +19,18 @@ loginBtn.addEventListener('click', () => {
     console.log('password');
 
     //if username is longer than 15characters
-    if (username > 15){
-        console.log('password is too long')
-        alert('Error Please Try Again')
-    }
+    if (username > '15'){
+        console.log('username is too long');
+        alert('Error Please Try Again');
+    };
     //if password is longer thatn 15characters
+    if (password > '15'){
+        console.log('password is too long');
+        alert('Error Please Try Again');
+    };
+    //regex rules username
+    
+    //regex rules password
     
 
 });
