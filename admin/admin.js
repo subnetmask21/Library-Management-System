@@ -14,8 +14,6 @@ addBookBtn.addEventListener('click', ()=> {
     } else {
         addBooksBtn.textContent = "ADD BOOKS";
     }
-
-
 });
 
 //SEE ALL BOOKS (AVAILABLE)
@@ -27,6 +25,7 @@ addBookBtn.addEventListener('click', ()=> {
 //ADD MEMBER
 
 //SEE ALL MEMBER
+const seeAllMemebers = document.getElementById('seeBorrowedBooksBtn');
 
 //MEMBER DETAILS 
 
