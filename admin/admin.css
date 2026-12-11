@@ -1,4 +1,7 @@
 
+/* ==============================
+   GLOBAL RESET
+============================== */
 * {
     margin: 0;
     padding: 0;
@@ -11,15 +14,19 @@ body {
     color: #222;
 }
 
-/* HEADER */
+/* ==============================
+   HEADER
+============================== */
 header {
     width: 100%;
     height: 75px;
     background: #222;
     color: white;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     padding: 0 30px;
 }
 
@@ -36,7 +43,9 @@ header {
     cursor: pointer;
 }
 
-/* MAIN LAYOUT */
+/* ==============================
+   MAIN LAYOUT
+============================== */
 main {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -44,7 +53,9 @@ main {
     padding: 25px;
 }
 
-/* BOOK MANAGEMENT */
+/* ==============================
+   BOOK MANAGEMENT
+============================== */
 .seeAllBooks,
 .memberManagement {
     background: white;
@@ -81,7 +92,9 @@ button:hover {
     opacity: 0.8;
 }
 
-/* SEARCH BAR */
+/* ==============================
+   SEARCH BAR
+============================== */
 .searchBar {
     flex: 1;
     min-width: 150px;
@@ -106,7 +119,9 @@ button:hover {
     color: white;
 }
 
-/* BOOKS CONTAINER */
+/* ==============================
+   BOOKS CONTAINER
+============================== */
 .seeAllBooks h1 {
     font-size: 20px;
     margin-bottom: 15px;
@@ -126,7 +141,9 @@ button:hover {
     gap: 15px;
 }
 
-/* MEMBER MANAGEMENT */
+/* ==============================
+   MEMBER MANAGEMENT
+============================== */
 .memberManagement {
     display: flex;
     flex-direction: column;
@@ -142,57 +159,133 @@ button:hover {
     background: #a52a2a;
 }
 
-/* ADD BOOK FORM */
-.addBookForm {
-    grid-column: 1 / -1;
-    background: white;
-    padding: 30px;
-    border-radius: 8px;
+/* ==============================
+   ADD BOOK FORM OVERLAY
+============================== */
+
+/* Dark background */
+.formOverlay {
     display: none;
+
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.6);
+
+    z-index: 999;
 }
 
-/* SHOW FORM */
+/* Show dark background */
+.formOverlay.show {
+    display: block;
+}
+
+/* Add Books Modal */
+.addBookForm {
+    display: none;
+
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 90%;
+    max-width: 650px;
+
+    max-height: 85vh;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 10px;
+
+    overflow-y: auto;
+
+    z-index: 1000;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Show form */
 .addBookForm.show {
     display: block;
 }
 
+/* Form Header */
+.addBooksHeader {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #eee;
+}
+
+/* Form Layout */
 .addBookForm form {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
 }
 
+/* Form Inputs */
 .addBookForm input,
 .addBookForm textarea,
 .addBookForm select {
     width: 100%;
+
     padding: 12px;
+
     border: 1px solid #ddd;
     border-radius: 5px;
+
     outline: none;
+    font-size: 14px;
 }
 
+/* Input Focus */
 .addBookForm input:focus,
-.addBookForm textarea:focus {
+.addBookForm textarea:focus,
+.addBookForm select:focus {
     border-color: #222;
 }
 
-.addBookForm input[type="image"] {
-    height: 45px;
-    object-fit: contain;
+/* File Input */
+.addBookForm input[type="file"] {
+    padding: 9px;
+    cursor: pointer;
 }
 
-/* RESPONSIVE */
+/* Submit Button */
+.submitBtn {
+    grid-column: 1 / -1;
+}
+
+.submitBtn button {
+    width: 100%;
+
+    padding: 13px;
+
+    background: #222;
+    color: white;
+
+    font-size: 14px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
 @media (max-width: 768px) {
+
     main {
-        grid-template-columns: 1fr;
-    }
-
-    .addBookForm {
-        grid-column: 1;
-    }
-
-    .addBookForm form {
         grid-template-columns: 1fr;
     }
 
@@ -202,5 +295,31 @@ button:hover {
 
     .headerText h1 {
         font-size: 16px;
+    }
+
+    .addBookForm {
+        width: 95%;
+        max-height: 90vh;
+        padding: 20px;
+    }
+
+    .addBookForm form {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .bookControls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .searchBar {
+        width: 100%;
+    }
+
+    .addBooksHeader {
+        font-size: 19px;
     }
 }
