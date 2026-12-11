@@ -1,11 +1,12 @@
 //ADD BOOKS
 const addBookBtn = document.getElementById('addBooks');
+const addBookForm = document.getElementById('addBookForm');
 
 addBookBtn.addEventListener('click', ()=> {
     //button clicked checker
     console.log('addbookbtn activated');
 
-    addBookForm.classList.toggle("show");
+    addBookForm.classList.toggle('show');
 
     // Change button text
     if (addBookForm.classList.contains("show")) {
