@@ -25,7 +25,23 @@ addBookBtn.addEventListener('click', ()=> {
 //ADD MEMBER
 
 //SEE ALL MEMBER
-const seeAllMemebers = document.getElementById('seeBorrowedBooksBtn');
+const seeAllBorrowedBooks = document.getElementById('seeBorrowedBooksBtn');
+const BorrowedContainer = document.getElementById('bookContainer');
+
+seeAllBorrowedBooks.addEventListener('click', ()=> {
+    //debug gaming
+    console.log('see all memebers btn is clicked');
+
+    BorrowedContainer.classList.toggle('show');
+
+    //form logic
+    if(seeAllBooksBorrowedContainer.classList.contains('show')){
+        seeAllBooksBorrowedContainer.textContent = "CLOSE FORM";
+    } else {
+        seeAllBooksBorrowedContainer.textContent = "SEE BORROWED BOOKS";
+    }
+});
+
 
 //MEMBER DETAILS 
 
