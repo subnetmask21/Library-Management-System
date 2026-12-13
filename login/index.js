@@ -43,7 +43,15 @@ loginBtn.addEventListener('click', () => {
 
     return true;
 
-    //send the data to the backend 
+    //preparing data to be sent in the backend
+    const userCredentials = {
+        username: username,
+        password: password
+    }
+
+    //sending the data to the backend
+
+
     
 
 });
