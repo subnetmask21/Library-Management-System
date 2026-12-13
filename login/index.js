@@ -8,7 +8,7 @@ const usernameRegex = /^[a-zA-Z][a-zA-Z0-9_]{3,19}$/;
 const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,32}$/;
 
 //eventlistener for button
-loginBtn.addEventListener('click', () => {
+loginBtn.addEventListener('click', async() => {
     //for debugging
     console.log('loginBtn is clicked')
     //getting the values of username and password 
@@ -19,12 +19,12 @@ loginBtn.addEventListener('click', () => {
     console.log(password);
 
     //if username is longer than 15characters
-    if (username > 50){
+    if (username.lenght > 50){
         console.log('username is too long');
         alert('Error Please Try Again');
     };
     //if password is longer thatn 15characters
-    if (password > 50){
+    if (password.lenght > 50){
         console.log('password is too long');
         alert('Error Please Try Again');
     };
@@ -41,9 +41,7 @@ loginBtn.addEventListener('click', () => {
         return false;
     }
 
-    return true;
-
-    //preparing data to be sent in the backend
+    //preparing to send the data
     const userCredentials = {
         username: username,
         password: password
