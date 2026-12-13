@@ -50,8 +50,16 @@ loginBtn.addEventListener('click', () => {
     }
 
     //sending the data to the backend
-
-
-    
-
+    const response = await fetch(
+        'http://localhost:3000/api/login',
+        {
+        method: 'POST',
+        headers: {'content-type': 'application/json'}
+        },
+        body.JSON.stringify(userCredentials)
+    )
 });
+//waiting to the server to respond
+const result = await response.json();
+
+console.log(result)
