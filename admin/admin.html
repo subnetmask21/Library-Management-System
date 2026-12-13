@@ -111,7 +111,8 @@
 
         <!--SEE BOOKS FORM-->
         <div class="seeBorrowedBooks">
-            <div class="seeBorrowedBooksContainer">
+            <div class="seeBorrowedBooksContainer" id="seeBorrowedBooksContainer">
+                <div class='seeBorrowedTItle'>BOOROWED BOOKS</div>
                 <!--student that borrowed books-->
             </div>
         </div>
@@ -119,13 +120,18 @@
         <!--ADD MEMBER FORM-->
         <div class="addMemberContainer">
             <div class="formContainer">
+                <div class="addMemHeader">ADD MEMBER</div>
                 <form>
                     <input type="text" placeholder="Enter Name" required>
                     <input type="text" placeholder="Student Number" required>
-
+                    
+                    <button id="addMemBtn">ADD MEMBER</button>
                 </form>
             </div>
         </div>
+        
+        <!--DEACTIVATE MEMBER-->
+        
     </main>
     <script src="admin.js"></script>
 </body>

@@ -18,29 +18,36 @@ addBookBtn.addEventListener('click', ()=> {
 
 //SEE ALL BOOKS (AVAILABLE)
 
-//SEE ALL BOOKS (BORROWED)
 
 //SEARCH BOOKS
 
 //ADD MEMBER
+const addMemBtn = document.getElementById('addMemberBtn');
+const memCont = document.querySelector('.addMemberContainer');
+
+addMemBtn.addEventListener('click', ()=> {
+    console.log('addMemBtn is clciked')
+    
+    memCont.classList.toggle('show');
+});
 
 //SEE ALL MEMBER
-const seeAllBorrowedBooks = document.getElementById('seeBorrowedBooksBtn');
-const BorrowedContainer = document.getElementById('bookContainer');
 
-seeAllBorrowedBooks.addEventListener('click', ()=> {
-    //debug gaming
-    console.log('see all memebers btn is clicked');
+//SEE ALL BOOKS (BORROWED)
+const seeAllBorrowedBooks =
+    document.getElementById('seeBorrowedBooksBtn');
 
-    BorrowedContainer.classList.toggle('show');
+const borrowedContainer =
+    document.querySelector('.seeBorrowedBooks');
 
-    //form logic
-    if(seeAllBooksBorrowedContainer.classList.contains('show')){
-        seeAllBooksBorrowedContainer.textContent = "CLOSE FORM";
-    } else {
-        seeAllBooksBorrowedContainer.textContent = "SEE BORROWED BOOKS";
-    }
+seeAllBorrowedBooks.addEventListener('click', () => {
+    //for debugging
+    console.log('see borrowed books is now clicked')
+
+    borrowedContainer.classList.toggle('show');
+
 });
+
 
 
 //MEMBER DETAILS 

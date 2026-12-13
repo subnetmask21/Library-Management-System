@@ -2,6 +2,7 @@
 /* ==============================
    GLOBAL RESET
 ============================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -17,16 +18,15 @@ body {
 /* ==============================
    HEADER
 ============================== */
+
 header {
     width: 100%;
     height: 75px;
     background: #222;
     color: white;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     padding: 0 30px;
 }
 
@@ -36,118 +36,119 @@ header {
 
 .logOutBtn button {
     padding: 10px 20px;
-    background: white;
-    color: #222;
+    background: #e74c3c;
+    color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
 }
 
-/* ==============================
-   MAIN LAYOUT
-============================== */
-main {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 25px;
-    padding: 25px;
+.logOutBtn button:hover {
+    background: #c0392b;
 }
 
 /* ==============================
-   BOOK MANAGEMENT
+   MAIN LAYOUT
 ============================== */
-.seeAllBooks,
-.memberManagement {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
+
+main {
+    display: flex;
+    gap: 20px;
+    padding: 25px;
+    align-items: flex-start;
+}
+
+/* ==============================
+   LEFT SIDE - BOOK MANAGEMENT
+============================== */
+
+.seeAllBooks {
+    flex: 2;
     min-width: 0;
 }
 
 .bookControls {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
-button {
-    cursor: pointer;
-    border: none;
-    border-radius: 5px;
-    padding: 11px 16px;
-    font-weight: bold;
-}
-
-.addBooksBtn button,
-.seeAllBorrowedBooksBtn button,
+.bookControls button,
 .addMember button,
 .deactivateMember button {
+    padding: 12px 18px;
     background: #222;
     color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-button:hover {
-    opacity: 0.8;
+.bookControls button:hover,
+.addMember button:hover,
+.deactivateMember button:hover {
+    background: #444;
 }
 
-/* ==============================
-   SEARCH BAR
-============================== */
+/* SEARCH BAR */
+
 .searchBar {
     flex: 1;
-    min-width: 150px;
 }
 
 .searchBox {
     display: flex;
     width: 100%;
-    gap: 5px;
 }
 
 .searchBox input {
-    flex: 1;
-    min-width: 0;
-    padding: 11px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px 0 0 5px;
+    outline: none;
 }
 
 .searchBox button {
-    background: #222;
-    color: white;
+    width: 45px;
+    border-radius: 0 5px 5px 0;
 }
 
-/* ==============================
-   BOOKS CONTAINER
-============================== */
+/* AVAILABLE BOOKS */
+
 .seeAllBooks h1 {
-    font-size: 20px;
+    font-size: 22px;
     margin-bottom: 15px;
 }
 
-.seeAllBooksContainer,
-.membersContainer {
-    min-height: 350px;
-    border: 1px solid #eee;
-    border-radius: 5px;
-    padding: 15px;
+.seeAllBooksContainer {
+    width: 100%;
+    min-height: 400px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.bookContainer,
-.memContainer {
+.bookContainer {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 15px;
 }
 
 /* ==============================
-   MEMBER MANAGEMENT
+   RIGHT SIDE - MEMBER MANAGEMENT
 ============================== */
+
 .memberManagement {
+    flex: 1;
+    min-width: 250px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 15px;
 }
 
 .addMember button,
@@ -155,160 +156,222 @@ button:hover {
     width: 100%;
 }
 
-.deactivateMember button {
-    background: #a52a2a;
+.membersContainer {
+    width: 100%;
+    min-height: 350px;
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.memContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 /* ==============================
-   ADD BOOK FORM OVERLAY
+   ADD BOOKS FORM
 ============================== */
 
-/* Dark background */
-.formOverlay {
-    display: none;
-
-    position: fixed;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    background: rgba(0, 0, 0, 0.6);
-
-    z-index: 999;
-}
-
-/* Show dark background */
-.formOverlay.show {
-    display: block;
-}
-
-/* Add Books Modal */
 .addBookForm {
-    display: none;
-
     position: fixed;
-
     top: 50%;
     left: 50%;
-
-    transform: translate(-50%, -50%);
-
+    transform: translate(-50%, -45%);
     width: 90%;
-    max-width: 650px;
-
+    max-width: 550px;
     max-height: 85vh;
-
-    background: white;
-
-    padding: 30px;
-
-    border-radius: 10px;
-
     overflow-y: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    z-index: 101;
 
-    z-index: 1000;
-
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
 }
 
-/* Show form */
 .addBookForm.show {
-    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%);
 }
 
-/* Form Header */
 .addBooksHeader {
     font-size: 22px;
     font-weight: bold;
-    text-align: center;
-
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-
-    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
 }
 
-/* Form Layout */
 .addBookForm form {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-/* Form Inputs */
-.addBookForm input,
-.addBookForm textarea,
-.addBookForm select {
+.addBookForm input {
     width: 100%;
-
     padding: 12px;
-
-    border: 1px solid #ddd;
+    border: 1px solid #ccc;
     border-radius: 5px;
-
     outline: none;
-    font-size: 14px;
 }
 
-/* Input Focus */
-.addBookForm input:focus,
-.addBookForm textarea:focus,
-.addBookForm select:focus {
+.addBookForm input:focus {
     border-color: #222;
-}
-
-/* File Input */
-.addBookForm input[type="file"] {
-    padding: 9px;
-    cursor: pointer;
-}
-
-/* Submit Button */
-.submitBtn {
-    grid-column: 1 / -1;
 }
 
 .submitBtn button {
     width: 100%;
-
-    padding: 13px;
-
+    padding: 12px;
     background: #222;
     color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
 
-    font-size: 14px;
+.submitBtn button:hover {
+    background: #444;
+}
+
+/* ==============================
+   SEE BORROWED BOOKS
+============================== */
+
+.seeBorrowedBooks {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 100;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s ease;
+}
+
+/* BORROWED BOOKS CONTAINER */
+
+.seeBorrowedBooksContainer {
+    width: 80%;
+    max-width: 900px;
+    height: 75%;
+
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+
+    overflow-y: auto;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+    transform: translateY(20px);
+    transition: 0.3s ease;
+}
+
+/* SHOW BORROWED BOOKS */
+
+.seeBorrowedBooks.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.seeBorrowedBooks.show .seeBorrowedBooksContainer {
+    transform: translateY(0);
+}
+
+/* SCROLLBAR */
+
+.seeBorrowedBooksContainer::-webkit-scrollbar {
+    width: 8px;
+}
+
+.seeBorrowedBooksContainer::-webkit-scrollbar-thumb {
+    background: #aaa;
+    border-radius: 10px;
+}
+
+.seeBorrowedBooksContainer::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+
+/* ==============================
+   ADD MEMBER FORM
+============================== */
+
+.addMemberContainer {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -45%);
+
+    width: 90%;
+    max-width: 450px;
+
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+    z-index: 101;
+
+    /* HIDDEN BY DEFAULT */
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s ease;
+}
+
+/* SHOW WHEN JS ADDS THE CLASS */
+
+.addMemberContainer.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, -50%);
+}
+
+/* FORM */
+
+.formContainer form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.formContainer input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
 }
 
 /* ==============================
    RESPONSIVE DESIGN
 ============================== */
+
 @media (max-width: 768px) {
 
     main {
-        grid-template-columns: 1fr;
+        flex-direction: column;
     }
 
-    header {
-        padding: 0 15px;
+    .seeAllBooks,
+    .memberManagement {
+        width: 100%;
     }
-
-    .headerText h1 {
-        font-size: 16px;
-    }
-
-    .addBookForm {
-        width: 95%;
-        max-height: 90vh;
-        padding: 20px;
-    }
-
-    .addBookForm form {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 480px) {
 
     .bookControls {
         flex-direction: column;
@@ -319,41 +382,17 @@ button:hover {
         width: 100%;
     }
 
-    .addBooksHeader {
-        font-size: 19px;
-    }
-}
-
-/*SEE BORROWED BOOKS*/
-.seeBorrowedBooks {
-    display: none;
-    width: 100%;
-    margin-top: 20px;
-    padding: 20px;
-    background-color: #f5f5f5;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    animation: fadeIn 0.3s ease-in-out;
-}
-
-.seeBorrowedBooks.active {
-    display: block;
-}
-
-.seeBorrowedBooksContainer {
-    width: 100%;
-    min-height: 150px;
-}
-
-/* Animation */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
+    .seeBorrowedBooksContainer {
+        width: 95%;
+        height: 85%;
+        padding: 15px;
     }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    header {
+        padding: 0 15px;
+    }
+
+    .headerText h1 {
+        font-size: 16px;
     }
 }
