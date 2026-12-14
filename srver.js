@@ -1,10 +1,17 @@
 const express = require('express');
-const cors = require('cors')
+const cors = require('cors');
+const path = require('path');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+//node getting the static files
+app.use(express.static(path.join(__dirname,'login')));
+
+app.get('/', (req,res) =>{
+  res.sendFile(path.join(__dirname, 'login', 'index.html'));
+});
 
 //LOGIN API
 app.post('/api/login', (req, res) => {
