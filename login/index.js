@@ -19,17 +19,19 @@ loginBtn.addEventListener('click', async() => {
     console.log(password);
 
     //if username is longer than 15characters
-    /*if (username.lenght > 50){
+    if (username.length > 50){
         console.log('username is too long');
         alert('Error Please Try Again');
+        return;
     };
     //if password is longer thatn 15characters
-    if (password.lenght > 50){
+    if (password.length > 50){
         console.log('password is too long');
         alert('Error Please Try Again');
+        return;
     };
     //regex rules username
-    if (!usernameRegex.test(username)){ //checking if the regex match the string
+   /* if (!usernameRegex.test(username)){ //checking if the regex match the string
         console.log('username regex violated');
         alert('Invalid Username Format');
         return false;
@@ -39,7 +41,7 @@ loginBtn.addEventListener('click', async() => {
         console.log('password regex violated');
         alert('Password must contain uppercase, lowercase, number, and special character.')
         return false;
-    } */
+    }*/ 
 
     //preparing to send the data
     const userCredentials = {
@@ -48,17 +50,16 @@ loginBtn.addEventListener('click', async() => {
     }
 
     //sending the data to the backend
-    const response = await fetch(
-        'http://localhost:3000/api/login',
-        {
+    const response = await fetch('/api/login', {
         method: 'POST',
-        headers: {'content-type': 'application/json'}
+        headers: {
+            'Content-Type': 'application/json'
         },
-        body.JSON.stringify(userCredentials)
-    )
+        body: JSON.stringify(userCredentials)
+    });
+    const serverResponse = await response.json();
+    //for debugging
+    console.log(response);
 });
-//waiting to the server to respond
-const result = await response.json();
 
-console.log(result);
 
