@@ -17,6 +17,8 @@ app.get('/', (req,res) =>{
 app.post('/api/login', (req, res) => {
   const {username , password} = req.body
   console.log('username received', username)
+
+  //will check the database for user Authentication 
   
   //testing
   res.json({

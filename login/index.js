@@ -19,7 +19,7 @@ loginBtn.addEventListener('click', async() => {
     console.log(password);
 
     //if username is longer than 15characters
-    if (username.lenght > 50){
+    /*if (username.lenght > 50){
         console.log('username is too long');
         alert('Error Please Try Again');
     };
@@ -39,7 +39,7 @@ loginBtn.addEventListener('click', async() => {
         console.log('password regex violated');
         alert('Password must contain uppercase, lowercase, number, and special character.')
         return false;
-    }
+    } */
 
     //preparing to send the data
     const userCredentials = {
@@ -60,4 +60,5 @@ loginBtn.addEventListener('click', async() => {
 //waiting to the server to respond
 const result = await response.json();
 
-console.log(result)
+console.log(result);
+
