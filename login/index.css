@@ -80,6 +80,37 @@ main {
     color: #94a3b8;
 }
 
+.passwordField {
+    position: relative;
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.passwordField input {
+    margin-bottom: 0;
+    padding-right: 68px;
+}
+
+.passwordToggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    padding: 6px;
+    border: 0;
+    background: transparent;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.passwordToggle:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+    border-radius: 3px;
+}
+
 /* LOGIN BUTTON */
 .logInBtn {
     margin-top: 5px;

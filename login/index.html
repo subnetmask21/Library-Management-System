@@ -15,12 +15,15 @@
     <main>
         <div class="form-container">
             <form>
-                <label>Username</label>
+                <label for="studentNo">Username</label>
                 <input type="text" id="studentNo" placeholder="Enter Username" required>
-                <label>Password</label>
-                <input type="password" id="password" placeholder="Enter Password" required>
-                <div id="logInBtn" class="logInBtn>
-                    <button id="login">LOGIN</button>
+                <label for="password">Password</label>
+                <div class="passwordField">
+                    <input type="password" id="password" placeholder="Enter Password" required>
+                    <button type="button" id="toggleLoginPassword" class="passwordToggle" aria-controls="password" aria-pressed="false">Show</button>
+                </div>
+                <div class="logInBtn">
+                    <button id="login" type="submit">LOGIN</button>
                 </div>
             </form>
         </div>

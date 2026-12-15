@@ -1,9 +1,18 @@
 
 // LOGIN
-const logInBtn = document.getElementById('logInBtn');
+const loginForm = document.querySelector('.form-container form');
+const loginPassword = document.getElementById('password');
+const toggleLoginPassword = document.getElementById('toggleLoginPassword');
 
-// LOGIN BUTTON EVENT
-logInBtn.addEventListener('click', async () => {
+toggleLoginPassword.addEventListener('click', () => {
+    const showPassword = loginPassword.type === 'password';
+    loginPassword.type = showPassword ? 'text' : 'password';
+    toggleLoginPassword.textContent = showPassword ? 'Hide' : 'Show';
+    toggleLoginPassword.setAttribute('aria-pressed', String(showPassword));
+});
+
+// LOGIN FORM SUBMIT
+loginForm.addEventListener('submit', async (event) => {
 
     event.preventDefault();
 

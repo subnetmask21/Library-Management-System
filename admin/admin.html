@@ -261,13 +261,22 @@
                         >
 
                         <label for="memberPassword">Password</label>
-                        <input
-                            type="password"
-                            id="memberPassword"
-                            placeholder="Enter Password"
-                            minlength="8"
-                            required
-                        >
+                        <div class="passwordField">
+                            <input
+                                type="password"
+                                id="memberPassword"
+                                placeholder="Enter Password"
+                                minlength="8"
+                                required
+                            >
+                            <button
+                                type="button"
+                                id="toggleMemberPassword"
+                                class="passwordToggle"
+                                aria-controls="memberPassword"
+                                aria-pressed="false"
+                            >Show</button>
+                        </div>
 
                         <label for="memberRole">Account Role</label>
                         <select id="memberRole" required>

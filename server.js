@@ -257,12 +257,19 @@ app.post(
                 });
             }
 
-            await createMember(
+            const result = await createMember(
                 name.trim(),
                 studentNo.trim(),
                 pass,
                 role
             );
+
+            if (!result.success) {
+                return res.status(409).json({
+                    success: false,
+                    message: result.message || 'Unable to register user.'
+                });
+            }
 
             return res.status(201).json({
                 success: true,
@@ -276,6 +283,135 @@ app.post(
             return res.status(500).json({
                 success: false,
                 message: 'Unable to register user. Check whether the student number already exists.'
+            });
+        }
+    }
+);
+
+app.get(
+    '/api/admin/accounts',
+    authenticateToken,
+    requireAdmin,
+    (req, res) => {
+
+        try {
+
+            const accounts = db.prepare(`
+                SELECT id, name, student_no, role
+                FROM users
+                ORDER BY name COLLATE NOCASE ASC
+            `).all();
+
+            return res.status(200).json({
+                success: true,
+                accounts
+            });
+
+        } catch (error) {
+
+            console.error('Get Accounts Error:', error);
+
+            return res.status(500).json({
+                success: false,
+                message: 'Unable to retrieve accounts.'
+            });
+        }
+    }
+);
+
+app.get(
+    '/api/admin/borrowings',
+    authenticateToken,
+    requireAdmin,
+    (req, res) => {
+
+        try {
+
+            const borrowings = db.prepare(`
+                SELECT
+                    borrowings.id,
+                    borrowings.status,
+                    borrowings.requested_at,
+                    users.name AS member_name,
+                    users.student_no,
+                    books.title,
+                    books.author
+                FROM borrowings
+                INNER JOIN users
+                    ON borrowings.user_id = users.id
+                INNER JOIN books
+                    ON borrowings.book_id = books.id
+                ORDER BY borrowings.requested_at DESC
+            `).all();
+
+            return res.status(200).json({
+                success: true,
+                borrowings
+            });
+
+        } catch (error) {
+
+            console.error('Get Borrowings Error:', error);
+
+            return res.status(500).json({
+                success: false,
+                message: 'Unable to retrieve borrowing records.'
+            });
+        }
+    }
+);
+
+app.post(
+    '/api/admin/borrowings/:borrowingId/pickup',
+    authenticateToken,
+    requireAdmin,
+    (req, res) => {
+
+        try {
+
+            const borrowingId = Number(req.params.borrowingId);
+
+            if (!Number.isInteger(borrowingId) || borrowingId <= 0) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Invalid borrowing record ID.'
+                });
+            }
+
+            const result = db.prepare(`
+                UPDATE borrowings
+                SET status = 'borrowed'
+                WHERE id = ?
+                AND status = 'pending_pickup'
+            `).run(borrowingId);
+
+            if (result.changes === 0) {
+                const borrowing = db.prepare(`
+                    SELECT status
+                    FROM borrowings
+                    WHERE id = ?
+                `).get(borrowingId);
+
+                return res.status(borrowing ? 409 : 404).json({
+                    success: false,
+                    message: borrowing
+                        ? 'This borrowing record is no longer awaiting pickup.'
+                        : 'Borrowing record not found.'
+                });
+            }
+
+            return res.status(200).json({
+                success: true,
+                message: 'Book pickup confirmed.'
+            });
+
+        } catch (error) {
+
+            console.error('Confirm Book Pickup Error:', error);
+
+            return res.status(500).json({
+                success: false,
+                message: 'Unable to confirm book pickup.'
             });
         }
     }

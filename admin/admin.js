@@ -23,6 +23,9 @@ const addMemberBtn = document.getElementById('addMemberBtn');
 const addMemberContainer = document.querySelector('.addMemberContainer');
 const closeMemberFormBtn = document.getElementById('closeMemberForm');
 const memberForm = document.getElementById('memberForm');
+const memContainer = document.querySelector('.memContainer');
+const memberPasswordInput = document.getElementById('memberPassword');
+const toggleMemberPasswordBtn = document.getElementById('toggleMemberPassword');
 
 const borrowedBooksBtn = document.getElementById('seeBorrowedBooksBtn');
 const borrowedBooksContainer = document.querySelector('.borrowedBooksContainer');
@@ -53,6 +56,18 @@ async function initializeAdmin() {
         window.location.href = '/login/index.html';
 
         return;
+    }
+
+    if (memberPasswordInput && toggleMemberPasswordBtn) {
+        toggleMemberPasswordBtn.addEventListener('click', () => {
+            const showPassword = memberPasswordInput.type === 'password';
+            memberPasswordInput.type = showPassword ? 'text' : 'password';
+            toggleMemberPasswordBtn.textContent = showPassword ? 'Hide' : 'Show';
+            toggleMemberPasswordBtn.setAttribute(
+                'aria-pressed',
+                String(showPassword)
+            );
+        });
     }
 
 
@@ -487,6 +502,7 @@ async function initializeAdmin() {
                 memberForm.reset();
 
                 setMemberFormVisibility(false);
+                await loadAccounts();
 
             } catch (error) {
 
@@ -507,13 +523,183 @@ async function initializeAdmin() {
     }
 
 
+    async function loadAccounts() {
+
+        if (!memContainer) return;
+
+        memContainer.textContent = 'Loading accounts...';
+
+        try {
+
+            const response = await fetch('/api/admin/accounts', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (await handleUnauthorized(response)) return;
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || 'Unable to retrieve accounts.');
+            }
+
+            memContainer.innerHTML = '';
+
+            if (!data.accounts || data.accounts.length === 0) {
+                memContainer.textContent = 'No accounts found.';
+                return;
+            }
+
+            data.accounts.forEach((account) => {
+                const card = document.createElement('article');
+                card.className = 'accountCard';
+
+                const name = document.createElement('h3');
+                name.textContent = account.name;
+
+                const studentNo = document.createElement('p');
+                studentNo.textContent = `Student number: ${account.student_no}`;
+
+                const role = document.createElement('p');
+                role.textContent = `Role: ${account.role}`;
+
+                card.append(name, studentNo, role);
+                memContainer.appendChild(card);
+            });
+
+        } catch (error) {
+
+            console.error('Load Accounts Error:', error);
+            memContainer.textContent = 'Unable to load accounts. Please try again.';
+        }
+    }
+
+
+    async function confirmPickup(record, button) {
+
+        const confirmed = window.confirm(
+            `Confirm that ${record.member_name} picked up "${record.title}"?`
+        );
+
+        if (!confirmed) return;
+
+        button.disabled = true;
+        button.textContent = 'Confirming...';
+
+        try {
+
+            const response = await fetch(
+                `/api/admin/borrowings/${record.id}/pickup`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                }
+            );
+
+            if (await handleUnauthorized(response)) return;
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || 'Unable to confirm pickup.');
+            }
+
+            await loadBorrowings();
+
+        } catch (error) {
+
+            console.error('Confirm Book Pickup Error:', error);
+            alert(error.message || 'Unable to confirm pickup.');
+            button.disabled = false;
+            button.textContent = 'Confirm Pickup';
+        }
+    }
+
+
+    async function loadBorrowings() {
+
+        if (!borrowedBooksContainer) return;
+
+        borrowedBooksContainer.textContent = 'Loading borrowing records...';
+
+        try {
+
+            const response = await fetch('/api/admin/borrowings', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (await handleUnauthorized(response)) return;
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || 'Unable to retrieve borrowing records.');
+            }
+
+            borrowedBooksContainer.innerHTML = '';
+
+            if (!data.borrowings || data.borrowings.length === 0) {
+                borrowedBooksContainer.textContent = 'No borrowing records found.';
+                return;
+            }
+
+            data.borrowings.forEach((record) => {
+                const card = document.createElement('article');
+                card.className = 'adminBorrowedBookCard';
+
+                const title = document.createElement('h3');
+                title.textContent = record.title;
+
+                const member = document.createElement('p');
+                member.textContent = `Member: ${record.member_name} (${record.student_no})`;
+
+                const author = document.createElement('p');
+                author.textContent = `Author: ${record.author}`;
+
+                const status = document.createElement('p');
+                status.textContent = `Status: ${record.status.replaceAll('_', ' ')}`;
+
+                const requested = document.createElement('p');
+                requested.textContent = `Requested: ${record.requested_at}`;
+
+                card.append(title, member, author, status, requested);
+
+                if (record.status === 'pending_pickup') {
+                    const confirmButton = document.createElement('button');
+                    confirmButton.type = 'button';
+                    confirmButton.className = 'confirmPickupBtn';
+                    confirmButton.textContent = 'Confirm Pickup';
+                    confirmButton.addEventListener('click', () => {
+                        confirmPickup(record, confirmButton);
+                    });
+                    card.appendChild(confirmButton);
+                }
+
+                borrowedBooksContainer.appendChild(card);
+            });
+
+        } catch (error) {
+
+            console.error('Load Borrowings Error:', error);
+            borrowedBooksContainer.textContent =
+                'Unable to load borrowing records. Please try again.';
+        }
+    }
+
+
     // ======================================
     // 11. BORROWED BOOKS DISPLAY TOGGLE
     // ======================================
 
     if (borrowedBooksBtn && borrowedBooksContainer) {
 
-        borrowedBooksBtn.addEventListener('click', () => {
+        borrowedBooksBtn.addEventListener('click', async () => {
 
             const isHidden =
                 window.getComputedStyle(borrowedBooksContainer).display === 'none';
@@ -524,6 +710,10 @@ async function initializeAdmin() {
             borrowedBooksBtn.textContent = isHidden
                 ? 'Hide Borrowed Books'
                 : 'See Borrowed Books';
+
+            if (isHidden) {
+                await loadBorrowings();
+            }
 
         });
     }
@@ -551,6 +741,7 @@ async function initializeAdmin() {
     // ======================================
 
     await loadBooks();
+    await loadAccounts();
 
 }
 

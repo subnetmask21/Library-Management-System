@@ -353,6 +353,43 @@ main {
     flex-direction: column;
     gap: 12px;
     min-height: 200px;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.accountCard,
+.adminBorrowedBookCard {
+    padding: 14px;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+
+.accountCard h3,
+.adminBorrowedBookCard h3 {
+    margin-bottom: 7px;
+    font-size: 16px;
+}
+
+.accountCard p,
+.adminBorrowedBookCard p {
+    margin-top: 4px;
+    color: #555;
+    font-size: 13px;
+}
+
+.confirmPickupBtn {
+    margin-top: 12px;
+    padding: 9px 13px;
+    background: #2f6f52;
+    color: white;
+    border: 0;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.confirmPickupBtn:hover:not(:disabled) {
+    background: #24583f;
 }
 
 .addMemberContainer {
@@ -391,6 +428,34 @@ main {
     gap: 12px;
 }
 
+.addMemberContainer .passwordField {
+    position: relative;
+    width: 100%;
+}
+
+.addMemberContainer .passwordField input {
+    padding-right: 68px;
+}
+
+.addMemberContainer .passwordToggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    padding: 6px;
+    border: 0;
+    background: transparent;
+    color: #222;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.addMemberContainer .passwordToggle:focus-visible {
+    outline: 2px solid #222;
+    outline-offset: 1px;
+    border-radius: 3px;
+}
+
 
 /* =====================================
    BORROWED BOOKS
@@ -406,6 +471,10 @@ main {
     padding: 15px;
     border: 1px solid #eee;
     border-radius: 5px;
+}
+
+.adminBorrowedBookCard + .adminBorrowedBookCard {
+    margin-top: 12px;
 }
 
 
