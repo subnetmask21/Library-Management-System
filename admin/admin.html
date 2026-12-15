@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="/admin/admin.css">
     <title>LIBRARY MANAGEMENT SYSTEM - ADMIN</title>
 </head>
 <body>
@@ -122,8 +122,18 @@
             <div class="formContainer">
                 <div class="addMemHeader">ADD MEMBER</div>
                 <form>
-                    <input type="text" placeholder="Enter Name" required>
-                    <input type="text" placeholder="Student Number" required>
+                    <input type="text" placeholder="Enter Name" id="name" required>
+                    <input type="text" placeholder="Student Number" id="studentNo" required>
+                    <input type="password" placeholder="password" id="password" required> 
+                    
+                    <div class="formGroup">
+                        <label for="userRole">Account Role</label>
+
+                        <select id="userRole" name="role" required>
+                            <option value="member" selected>Member</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
                     
                     <button id="addMemBtn">ADD MEMBER</button>
                 </form>
@@ -133,6 +143,6 @@
         <!--DEACTIVATE MEMBER-->
         
     </main>
-    <script src="admin.js"></script>
+    <script src="/admin/admin.js"></script>
 </body>
 </html>

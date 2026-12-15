@@ -1,65 +1,69 @@
-//getting the button 
-const loginBtn = document.getElementById('login');
 
-//regex (for sql prevention)
-//username regex
-const usernameRegex = /^[a-zA-Z][a-zA-Z0-9_]{3,19}$/;
-//password regex
-const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,32}$/;
+// LOGIN
+const logInBtn = document.getElementById('logInBtn');
 
-//eventlistener for button
-loginBtn.addEventListener('click', async() => {
-    //for debugging
-    console.log('loginBtn is clicked')
-    //getting the values of username and password 
-    const username = document.getElementById('username').value
-    const password = document.getElementById('password').value
-    //for debugging
-    console.log(username);
-    console.log(password);
+// LOGIN BUTTON EVENT
+logInBtn.addEventListener('click', async () => {
 
-    //if username is longer than 15characters
-    if (username.length > 50){
-        console.log('username is too long');
-        alert('Error Please Try Again');
+    event.preventDefault();
+
+    console.log('Login button is clicked');
+
+    // GET USER INPUT
+    const studentNo = document.getElementById('studentNo').value.trim();
+    const password = document.getElementById('password').value;
+
+    console.log('Student Number:', studentNo);
+
+    // VALIDATE INPUT
+    if (!studentNo || !password) {
+        alert('Please enter your student number and password.');
         return;
-    };
-    //if password is longer thatn 15characters
-    if (password.length > 50){
-        console.log('password is too long');
-        alert('Error Please Try Again');
-        return;
-    };
-    //regex rules username
-   /* if (!usernameRegex.test(username)){ //checking if the regex match the string
-        console.log('username regex violated');
-        alert('Invalid Username Format');
-        return false;
-    }
-    //regex rules password
-    if (!passwordRegex.test(password)){
-        console.log('password regex violated');
-        alert('Password must contain uppercase, lowercase, number, and special character.')
-        return false;
-    }*/ 
-
-    //preparing to send the data
-    const userCredentials = {
-        username: username,
-        password: password
     }
 
-    //sending the data to the backend
-    const response = await fetch('/api/login', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(userCredentials)
-    });
-    const serverResponse = await response.json();
-    //for debugging
-    console.log(response);
+    try {
+
+        // SEND LOGIN DATA TO BACKEND
+        const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username: studentNo,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        console.log('Server response:', data);
+
+        
+        if (response.ok && data.success) {
+
+            localStorage.setItem('user', JSON.stringify(data.user));
+            localStorage.setItem('token', data.access_token);
+
+            alert('Login successful!');
+
+            if (data.user.role === 'admin') {
+                window.location.href = '/admin.html';
+            } else if (data.user.role === 'member') {
+                window.location.href = '/member/member.html';
+            } else {
+                alert('Unknown account role.');
+            }
+
+        }
+
+
+    } catch (error) {
+
+        console.error('Login request failed:', error);
+
+        alert('Unable to connect to the server. Please try again.');
+
+    }
+
 });
-
-

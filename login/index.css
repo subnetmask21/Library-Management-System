@@ -81,11 +81,11 @@ main {
 }
 
 /* LOGIN BUTTON */
-.submitBtn {
+.logInBtn {
     margin-top: 5px;
 }
 
-.submitBtn button {
+.logInBtn button {
     width: 100%;
     padding: 13px;
     background-color: #2563eb;
@@ -99,12 +99,12 @@ main {
     transition: 0.2s ease;
 }
 
-.submitBtn button:hover {
+.logInBtn button:hover {
     background-color: #1d4ed8;
     transform: translateY(-1px);
 }
 
-.submitBtn button:active {
+.logInBtn button:active {
     transform: translateY(0);
 }
 
