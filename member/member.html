@@ -9,59 +9,86 @@
 
     <title>LIBRARY MANAGEMENT SYSTEM</title>
 </head>
+
 <body>
 
     <header>
+
         <div class="headerText">
             <h1>LIBRARY MANAGEMENT SYSTEM</h1>
         </div>
 
-        <!-- SEARCH BAR -->
         <div class="searchBar">
             <div class="searchBox">
+
                 <input
                     type="text"
                     id="searchInput"
                     placeholder="Search books..."
                 >
 
-                <button type="button" id="searchBtn"></button>
+                <button type="button" id="searchBtn"
+                    aria-label="Search books"></button>
+
             </div>
         </div>
 
-        <!--See all Borrowed Books-->
         <div class="seeAllBooksBorrowed">
-            <button id="seeAllBooksBorrowed">
+            <button type="button" id="seeAllBooksBorrowed">
                 BORROWED BOOKS
             </button>
         </div>
 
-        <!-- LOGOUT BUTTON -->
         <div class="logOutBtn">
-            <button type="button" id="logOutBtn">LOGOUT</button>
+            <button type="button" id="logOutBtn">
+                LOGOUT
+            </button>
         </div>
+
     </header>
 
     <div class="userProfile">
-        <button id="userProfileBtn">
-            <!--Profile Logo Here-->
-        </button>
+        <button type="button" id="userProfileBtn"
+            aria-label="View profile"></button>
     </div>
 
     <main>
-        <!-- BOOK CONTAINER -->
-        <div class="bookContainer">
 
-            <div class="bookImageHolder">
-                <!-- Book cover will be here -->
+        <!-- MESSAGE DISPLAY -->
+        <div id="messageBox" class="messageBox"
+            role="status" aria-live="polite"></div>
+
+        <!-- AVAILABLE BOOKS -->
+        <section id="availableBooksSection">
+
+            <div class="sectionHeading">
+                <h2>Available Books</h2>
+                <p>Browse the library collection and request a book.</p>
             </div>
 
-            <div class="bookDetailsHolder">
-                <!-- Book details will be here -->
+            <div id="bookList" class="bookList">
+                <p>Loading books...</p>
             </div>
 
-        </div>
+        </section>
+
+        <!-- BORROWED BOOKS -->
+        <section id="borrowedBooksSection" style="display: none;">
+
+            <div class="sectionHeading">
+                <h2>My Borrowed Books</h2>
+                <p>View your borrowing requests and their status.</p>
+            </div>
+
+            <div id="borrowedBooksList" class="borrowedBooksList">
+                <p>Loading your borrowing records...</p>
+            </div>
+
+        </section>
+
     </main>
+
+    <script src="/member/member.js" defer></script>
 
 </body>
 </html>

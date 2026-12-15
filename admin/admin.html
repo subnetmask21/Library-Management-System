@@ -4,145 +4,315 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Library Management System - Admin</title>
+
     <link rel="stylesheet" href="/admin/admin.css">
-    <title>LIBRARY MANAGEMENT SYSTEM - ADMIN</title>
+    <script src="/admin/admin.js" defer></script>
 </head>
+
 <body>
 
+    <!-- HEADER -->
     <header>
-        <div class="headerText">
-            <h1>LIBRARY MANAGEMENT SYSTEM</h1>
-        </div>
+        <div class="headerContents">
 
-        <div class="logOutBtn">
-            <button id="logOutBtn">LOGOUT</button>
+            <div class="titleCard">
+                <h1>Library Management System</h1>
+            </div>
+
+            <div class="adminCard">
+                <h3>Admin Dashboard</h3>
+            </div>
+
+            <div class="signOutBtn">
+                <button type="button" id="logOutBtn">Sign Out</button>
+            </div>
+
         </div>
     </header>
 
+
     <main>
 
-        <!-- LEFT SIDE: BOOK MANAGEMENT -->
-        <div class="seeAllBooks">
+        <div class="dashboardContainer">
 
-            <div class="bookControls">
+            <!-- BOOK MANAGEMENT -->
+            <section class="seeAllBooks">
 
-                <div class="addBooksBtn">
-                    <button id="addBooks">ADD BOOKS</button>
+                <div class="bookHeader">
+                    <h2>Book Management</h2>
+
+                    <button type="button" id="addBooks">
+                        Add Books
+                    </button>
                 </div>
-                <div class="seeAllBorrowedBooksBtn">
-                    <button id="seeBorrowedBooksBtn">SEE BORROWED BOOKS</button>
-                </div>
 
-                <div class="searchBar">
-                    <div class="searchBox">
+
+                <!-- ADD BOOK MODAL -->
+                <div class="addBookForm" id="addBookForm">
+
+                    <div class="addBooksHeader">
+                        <h2>ADD BOOKS</h2>
+
+                        <button
+                            type="button"
+                            id="closeBookForm"
+                            aria-label="Close Add Books form"
+                        >&times;</button>
+                    </div>
+
+                    <form id="bookForm" enctype="multipart/form-data">
+
+                        <label for="bookCode">Book Code</label>
                         <input
                             type="text"
-                            id="searchInput"
-                            placeholder="Search books..."
+                            id="bookCode"
+                            name="bookCode"
+                            placeholder="Enter Book Code"
+                            required
                         >
 
-                        <button type="button" id="searchBtn"></button>
-                    </div>
+                        <label for="isbn">ISBN</label>
+                        <input
+                            type="text"
+                            id="isbn"
+                            name="isbn"
+                            placeholder="Enter ISBN"
+                            required
+                        >
+
+                        <label for="bookTitle">Book Title</label>
+                        <input
+                            type="text"
+                            id="bookTitle"
+                            name="title"
+                            placeholder="Enter Book Title"
+                            required
+                        >
+
+                        <label for="bookAuthor">Author</label>
+                        <input
+                            type="text"
+                            id="bookAuthor"
+                            name="author"
+                            placeholder="Enter Author"
+                            required
+                        >
+
+                        <label for="publisher">Publisher</label>
+                        <input
+                            type="text"
+                            id="publisher"
+                            name="publisher"
+                            placeholder="Enter Publisher"
+                            required
+                        >
+
+                        <label for="publicationYear">Publication Year</label>
+                        <input
+                            type="number"
+                            id="publicationYear"
+                            name="publicationYear"
+                            min="1000"
+                            max="9999"
+                            placeholder="Enter Publication Year"
+                            required
+                        >
+
+                        <label for="category">Category</label>
+                        <input
+                            type="text"
+                            id="category"
+                            name="category"
+                            placeholder="Enter Category"
+                            required
+                        >
+
+                        <label for="edition">Edition</label>
+                        <input
+                            type="text"
+                            id="edition"
+                            name="edition"
+                            placeholder="Enter Edition"
+                            required
+                        >
+
+                        <label for="language">Language</label>
+                        <input
+                            type="text"
+                            id="language"
+                            name="language"
+                            placeholder="Enter Language"
+                            required
+                        >
+
+                        <label for="quantity">Quantity</label>
+                        <input
+                            type="number"
+                            id="quantity"
+                            name="quantity"
+                            min="0"
+                            placeholder="Enter Quantity"
+                            required
+                        >
+
+                        <label for="shelfLocation">Shelf Location</label>
+                        <input
+                            type="text"
+                            id="shelfLocation"
+                            name="shelfLocation"
+                            placeholder="Enter Shelf Location"
+                            required
+                        >
+
+                        <label for="description">Book Description</label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="4"
+                            placeholder="Enter Book Description"
+                            required
+                        ></textarea>
+
+                        <label for="coverImage">Book Cover Image</label>
+                        <input
+                            type="file"
+                            id="coverImage"
+                            name="coverImage"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+
+                        <div class="submitBtn">
+                            <button type="submit" id="addFormSubmitBtn">
+                                SUBMIT BOOK
+                            </button>
+                        </div>
+
+                    </form>
                 </div>
 
-            </div>
 
-            <h1>Available Books</h1>
+                <!-- BOOK SEARCH -->
+                <div class="bookSearch">
 
-            <div class="seeAllBooksContainer">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search by title, author, ISBN, book code..."
+                        autocomplete="off"
+                    >
 
+                    <button type="button" id="searchBtn">
+                        Search
+                    </button>
+
+                </div>
+
+
+                <!-- BOOK LIST -->
                 <div class="bookContainer">
-                    <!-- All books will be placed here -->
+                    <!-- Books are loaded by admin.js -->
                 </div>
 
-            </div>
-
-        </div>
+            </section>
 
 
-        <!-- RIGHT SIDE: MEMBER MANAGEMENT -->
+            <!-- MEMBER MANAGEMENT -->
+            <section class="memberManagement">
 
-        <div class="memberManagement">
+                <div class="memberHeader">
+                    <h2>Member Management</h2>
 
-            <div class="addMember">
-                <button id="addMemberBtn">ADD MEMBER</button>
-            </div>
+                    <button type="button" id="addMemberBtn">
+                        Add Member
+                    </button>
+                </div>
 
-            <div class="seeAllMembers">
 
-                <div class="membersContainer">
+                <!-- ADD MEMBER MODAL -->
+                <div class="addMemberContainer">
 
-                    <div class="memContainer">
-                        <!-- All members will be placed here -->
+                    <div class="memberFormHeader">
+                        <h3>Create Account</h3>
+                        <button
+                            type="button"
+                            id="closeMemberForm"
+                            aria-label="Close member form"
+                        >&times;</button>
                     </div>
 
-                </div>
+                    <form id="memberForm">
 
-            </div>
+                        <label for="memberName">Full Name</label>
+                        <input
+                            type="text"
+                            id="memberName"
+                            placeholder="Enter Full Name"
+                            required
+                        >
 
-            <div class="deactivateMember">
-                <button id="deactivateMemBtn">
-                    DEACTIVATE MEMBER
-                </button>
-            </div>
-        </div>
+                        <label for="studentNo">Student Number</label>
+                        <input
+                            type="text"
+                            id="studentNo"
+                            placeholder="Enter Student Number"
+                            required
+                        >
 
-        <!--ADD BOOKS FORM-->
-        <div class="addBookForm" id="addBookForm">
-            <div class="addBooksHeader">ADD BOOKS</div>
-            <form>
-                <input type="text" placeholder="Book ID" required>
-                <input type="number" placeholder="International Standard Book Number" required>
-                <input type="text" placeholder="Book Title" required>
-                <input type="text" placeholder="Author" required>
-                <input type="text" placeholder="Publisher" required>
-                <input type="text" placeholder="Publication Year" required>
-                <input type="text" placeholder="Category" required>
-                <input type="number" placeholder="Published Year" required>
-                <input type="text" placeholder="Edition" required>
-                <input type="text" placeholder="Language" required>
-                <input type="number" placeholder="Quantity" required>
-                <input type="text" placeholder="Shelf Location" required>
-                <input type="text" placeholder="Book Description" required>
-                <input type="file" alt="Book Cover Image">
-                <div class="submitBtn"><button id="addFormSubmitBtn">SUBMIT BOOK</button></div>
-            </form>
-        </div>
+                        <label for="memberPassword">Password</label>
+                        <input
+                            type="password"
+                            id="memberPassword"
+                            placeholder="Enter Password"
+                            minlength="8"
+                            required
+                        >
 
-        <!--SEE BOOKS FORM-->
-        <div class="seeBorrowedBooks">
-            <div class="seeBorrowedBooksContainer" id="seeBorrowedBooksContainer">
-                <div class='seeBorrowedTItle'>BOOROWED BOOKS</div>
-                <!--student that borrowed books-->
-            </div>
-        </div>
-
-        <!--ADD MEMBER FORM-->
-        <div class="addMemberContainer">
-            <div class="formContainer">
-                <div class="addMemHeader">ADD MEMBER</div>
-                <form>
-                    <input type="text" placeholder="Enter Name" id="name" required>
-                    <input type="text" placeholder="Student Number" id="studentNo" required>
-                    <input type="password" placeholder="password" id="password" required> 
-                    
-                    <div class="formGroup">
-                        <label for="userRole">Account Role</label>
-
-                        <select id="userRole" name="role" required>
-                            <option value="member" selected>Member</option>
+                        <label for="memberRole">Account Role</label>
+                        <select id="memberRole" required>
+                            <option value="">Select Role</option>
+                            <option value="member">Member</option>
                             <option value="admin">Admin</option>
                         </select>
-                    </div>
-                    
-                    <button id="addMemBtn">ADD MEMBER</button>
-                </form>
-            </div>
+
+                        <button type="submit" id="addMemBtn">
+                            Create Account
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- MEMBER LIST -->
+                <div class="memContainer">
+                    <!-- Member records can be loaded here later -->
+                </div>
+
+            </section>
+
         </div>
-        
-        <!--DEACTIVATE MEMBER-->
-        
+
+
+        <!-- BORROWED BOOKS -->
+        <section class="borrowedBooks">
+
+            <div class="borrowedBooksHeader">
+                <h2>Borrowed Books</h2>
+
+                <button type="button" id="seeBorrowedBooksBtn">
+                    See Borrowed Books
+                </button>
+            </div>
+
+            <div class="borrowedBooksContainer">
+                <p>Borrowed book records will appear here.</p>
+            </div>
+
+        </section>
+
     </main>
-    <script src="/admin/admin.js"></script>
+
 </body>
 </html>
